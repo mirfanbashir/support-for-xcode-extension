@@ -1,0 +1,76 @@
+{
+  "name": "support-for-xcode",
+  "displayName": "Support for Xcode",
+  "description": "Provide support for Xcode project and Xcode build commandline tool.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.108.1"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/*.xcodeproj",
+    "workspaceContains:**/*.xcworkspace",
+    "onCommand:support-for-xcode.openInXcode",
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "support-for-xcode.openInXcode",
+        "title": "Open in Xcode",
+        "category": "Support for Xcode"
+      },
+      {
+        "command": "support-for-xcode.selectDefaultTarget",
+        "title": "Select Default Xcode Target",
+        "category": "Support for Xcode"
+      },
+      {
+        "command": "support-for-xcode.resetDefaultTarget",
+        "title": "Reset Default Xcode Target",
+        "category": "Support for Xcode"
+      },
+      {
+        "command": "support-for-xcode.pickTarget",
+        "title": "Pick Xcode Target",
+        "category": "Support for Xcode"
+      },
+      {
+        "command": "support-for-xcode.pickScheme",
+        "title": "Pick Xcode Scheme",
+        "category": "Support for Xcode"
+      },
+      {
+        "command": "support-for-xcode.pickDevice",
+        "title": "Pick Xcode Destination",
+        "category": "Support for Xcode"
+      },
+      {
+        "command": "support-for-xcode.startDebug",
+        "title": "Debug Current Xcode Target",
+        "category": "Support for Xcode"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.108.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.52.0",
+    "eslint": "^9.39.2",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
